@@ -1,0 +1,71 @@
+
+<!-- Cabeçalho da página de dicas sustentáveis. -->
+<div class="page-header">
+  <div>
+    <span class="eyebrow">SUSTENTABILIDADE</span>
+    <h1>Dicas sustentáveis</h1>
+    <p>Pequenas mudanças na rotina fazem uma grande diferença.</p>
+  </div>
+</div>
+
+<!-- Destaque da dica do dia.
+     As informações são obtidas pelo getter dailyTip do arquivo tips.ts. -->
+<section class="tip-highlight">
+  <div>
+    <span>✨ DICA DO DIA</span>
+
+    <!-- Mostra o título e a descrição da dica selecionada automaticamente. -->
+    <h2>{{ dailyTip.title }}</h2>
+    <p>{{ dailyTip.description }}</p>
+
+    <!-- Apresenta a categoria à qual a dica pertence. -->
+    <strong>{{ dailyTip.category }}</strong>
+  </div>
+
+  <!-- Exibe o ícone correspondente à dica do dia. -->
+  <div class="highlight-icon">
+    {{ dailyTip.icon }}
+  </div>
+</section>
+
+<!-- Seção com todas as dicas disponíveis na aplicação. -->
+<section class="tips-section">
+  <div class="section-heading">
+    <h2>Mais dicas para você</h2>
+    <p>Confira algumas atitudes que ajudam o meio ambiente.</p>
+  </div>
+
+  <div class="tips-grid">
+
+    <!-- O @for percorre o array tips do TypeScript e cria
+         um cartão para cada dica. O título identifica cada item. -->
+    @for (tip of tips; track tip.title) {
+
+      <article class="tip-card">
+
+        <!-- Ícone que representa a dica. -->
+        <div class="tip-icon">
+          {{ tip.icon }}
+        </div>
+
+        <!-- Categoria, título e descrição da dica. -->
+        <span>{{ tip.category }}</span>
+
+        <h3>{{ tip.title }}</h3>
+
+        <p>{{ tip.description }}</p>
+
+        <!-- Apresenta o benefício esperado daquela atitude. -->
+        <strong>{{ tip.saving }}</strong>
+
+      </article>
+
+    } @empty {
+
+      <!-- Mensagem exibida caso a lista de dicas esteja vazia. -->
+      <p>Nenhuma dica disponível no momento.</p>
+
+    }
+
+  </div>
+</section>

@@ -1,0 +1,444 @@
+
+.dashboard {
+  max-width: 1400px;
+  margin: auto;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.subtitle {
+  color: #218c58;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+h1 {
+  font-size: 28px;
+  margin: 8px 0;
+}
+
+.page-header p,
+.section-header p {
+  color: #829188;
+  font-size: 14px;
+}
+
+.date {
+  background: white;
+  padding: 13px 20px;
+  border-radius: 10px;
+  font-weight: bold;
+}
+
+.welcome-card {
+  background: linear-gradient(110deg, #123d2b, #218c58);
+  border-radius: 16px;
+  padding: 35px;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.welcome-card span {
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: #b8e6c8;
+}
+
+.welcome-card h2 {
+  font-size: 25px;
+  margin: 15px 0;
+}
+
+.welcome-card p {
+  color: #d4e8db;
+  font-size: 14px;
+}
+
+.welcome-icon {
+  font-size: 65px;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-bottom: 35px;
+}
+
+.stat-card {
+  background: white;
+  padding: 23px;
+  border-radius: 13px;
+  border: 1px solid #e9eee9;
+}
+
+.stat-icon {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  margin-bottom: 18px;
+}
+
+.water { background: #e2f3ff; }
+.energy { background: #fff3d9; }
+.tasks { background: #e2f5e8; }
+
+.stat-card > span {
+  color: #829188;
+  font-size: 13px;
+}
+
+.stat-card h2 {
+  font-size: 28px;
+  margin: 10px 0;
+}
+
+.stat-card small {
+  font-size: 13px;
+  color: #829188;
+}
+
+.stat-card p {
+  color: #829188;
+  font-size: 12px;
+}
+
+.habits-section {
+  background: white;
+  padding: 28px;
+  border-radius: 15px;
+  border: 1px solid #e9eee9;
+}
+
+.section-header {
+  margin-bottom: 25px;
+}
+
+.section-header h2 {
+  margin: 8px 0;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 45px 10px;
+  background: #f8faf8;
+  border-radius: 12px;
+}
+
+.empty-state span {
+  font-size: 40px;
+}
+
+.empty-state h3 {
+  margin: 12px 0;
+}
+
+.empty-state p {
+  color: #829188;
+  font-size: 13px;
+}
+
+@media (max-width: 900px) {
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .main-content {
+    margin-left: 0;
+    padding: 20px;
+  }
+
+  .page-header {
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+
+  .welcome-card {
+    padding: 22px;
+  }
+
+  .welcome-icon {
+    display: none;
+  }
+}
+
+.habit-form {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr auto;
+  align-items: end;
+  gap: 12px;
+  padding: 20px;
+  background: #f8faf8;
+  border-radius: 12px;
+  margin-bottom: 25px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #476354;
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #dce6de;
+  border-radius: 8px;
+  outline: none;
+  background: white;
+  color: #183c2b;
+  font-size: 13px;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  border-color: #218c58;
+}
+
+.add-btn {
+  padding: 13px 18px;
+  border: none;
+  border-radius: 8px;
+  background: #218c58;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.add-btn:hover {
+  background: #123d2b;
+}
+
+.progress-section {
+  margin-bottom: 25px;
+}
+
+.progress-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.progress-header h3 {
+  font-size: 14px;
+}
+
+.progress-header p {
+  color: #829188;
+  font-size: 12px;
+  margin-top: 5px;
+}
+
+.progress-header strong {
+  color: #218c58;
+}
+
+.progress-bar {
+  height: 9px;
+  background: #e8eee9;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: #218c58;
+  border-radius: 20px;
+  transition: width .3s;
+}
+
+@media (max-width: 1100px) {
+  .habit-form {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .habit-form {
+    grid-template-columns: 1fr;
+  }
+
+  .add-btn {
+    width: 100%;
+  }
+}
+.weekly-goal {
+  background: white;
+  border: 1px solid #e9eee9;
+  border-radius: 14px;
+  padding: 25px;
+  margin-bottom: 25px;
+}
+
+.goal-header h2 {
+  margin: 8px 0;
+  font-size: 19px;
+}
+
+.goal-header p {
+  color: #829188;
+  font-size: 13px;
+}
+
+.goal-form {
+  display: flex;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.goal-form input {
+  flex: 1;
+  padding: 12px;
+  border: 1px solid #dce6de;
+  border-radius: 8px;
+}
+
+.goal-form button {
+  background: #218c58;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.goal-values {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  font-size: 13px;
+}
+
+.goal-values strong {
+  color: #218c58;
+}
+
+.goal-values span,
+.goal-message {
+  color: #829188;
+}
+
+.goal-message {
+  margin-top: 10px;
+  font-size: 12px;
+}
+
+@media (max-width: 600px) {
+  .goal-form {
+    flex-direction: column;
+  }
+}
+.form-message {
+  padding: 12px 15px;
+  border-radius: 8px;
+  margin-bottom: 15px;
+  background: #e2f5e8;
+  color: #218c58;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.form-message.error {
+  background: #fff0f0;
+  color: #d9534f;
+}
+/* Painel de impacto ambiental */
+
+.impact-section {
+  margin-bottom: 30px;
+}
+
+.impact-section .section-header {
+  margin-bottom: 18px;
+}
+
+.impact-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.impact-card {
+  background: white;
+  border: 1px solid #e9eee9;
+  border-radius: 14px;
+  padding: 22px;
+  transition: .2s;
+}
+
+.impact-card:hover {
+  transform: translateY(-3px);
+  border-color: #b8e6c8;
+}
+
+.impact-icon {
+  font-size: 25px;
+  margin-bottom: 12px;
+}
+
+.impact-card h3 {
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+.impact-card strong {
+  display: block;
+  font-size: 28px;
+  color: #218c58;
+  margin-bottom: 5px;
+}
+
+.impact-card p {
+  color: #829188;
+  font-size: 12px;
+  margin-bottom: 15px;
+}
+
+.impact-card .progress-bar {
+  height: 8px;
+  background: #edf2ed;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.impact-card .progress-fill {
+  height: 100%;
+  background: #218c58;
+  border-radius: 20px;
+  transition: width .4s;
+}
+
+@media (max-width: 768px) {
+  .impact-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.weekly-goal .goal-header .subtitle {
+  color: #218c58;
+  font-weight: 800;
+  font-size: 12px;
+  letter-spacing: 1px;
+  opacity: 1;
+}

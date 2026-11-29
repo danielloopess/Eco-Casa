@@ -1,0 +1,46 @@
+
+<div class="habit-card" [class.completed]="habit().completed">
+
+  <div class="habit-icon"
+       [class.water]="habit().category === 'water'"
+       [class.energy]="habit().category === 'energy'">
+
+    {{ habit().category === 'water' ? '💧' : '⚡' }}
+
+  </div>
+
+  <div class="habit-info">
+    <h3>{{ habit().title }}</h3>
+
+    <span>
+      {{ habit().category === 'water' ? 'Economia de água' : 'Economia de energia' }}
+    </span>
+
+    <p>
+      Economia estimada:
+      {{ habit().saving }}
+      {{ habit().category === 'water' ? 'litros' : 'kWh' }}
+    </p>
+  </div>
+
+  <div class="habit-actions">
+
+    <button
+      class="complete-btn"
+      (click)="onComplete()">
+
+      {{ habit().completed ? 'Desfazer' : 'Concluir' }}
+
+    </button>
+
+    <button
+      class="remove-btn"
+      (click)="onRemove()"
+      aria-label="Remover hábito">
+
+      ✕
+    </button>
+
+  </div>
+
+</div>
