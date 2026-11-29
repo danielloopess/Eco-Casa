@@ -1,0 +1,195 @@
+
+<div class="reports-page">
+
+  <!-- Cabeçalho que apresenta a página de relatórios. -->
+  <header class="page-header">
+    <div>
+      <span class="subtitle">ANÁLISE DE DESEMPENHO</span>
+      <h1>Relatórios 📊</h1>
+      <p>Acompanhe seus resultados e seu impacto sustentável.</p>
+    </div>
+  </header>
+
+  <!-- Cards que apresentam os principais indicadores da aplicação.
+       Os valores são calculados no arquivo reports.ts. -->
+  <section class="report-stats">
+
+    <div class="report-card">
+      <div class="report-icon water">💧</div>
+      <span>Água economizada</span>
+      <h2>{{ waterSaved }} <small>litros</small></h2>
+    </div>
+
+    <div class="report-card">
+      <div class="report-icon energy">⚡</div>
+      <span>Energia economizada</span>
+      <h2>{{ energySaved }} <small>kWh</small></h2>
+    </div>
+
+    <div class="report-card">
+      <div class="report-icon completed">✓</div>
+      <span>Hábitos concluídos</span>
+      <h2>{{ completedCount }}</h2>
+    </div>
+
+    <div class="report-card">
+      <div class="report-icon pending">◷</div>
+      <span>Hábitos pendentes</span>
+      <h2>{{ pendingCount }}</h2>
+    </div>
+
+  </section>
+
+  <!-- Mostra o percentual geral de hábitos concluídos.
+       A largura da barra acompanha o valor de progress. -->
+  <section class="report-section">
+
+    <div class="report-section-header">
+      <div>
+        <span class="subtitle">DESEMPENHO GERAL</span>
+        <h2>Conclusão dos hábitos</h2>
+        <p>Veja quanto você já avançou nas suas atividades.</p>
+      </div>
+
+      <strong class="progress-number">{{ progress }}%</strong>
+    </div>
+
+    <div class="report-progress">
+      <div
+        class="report-progress-fill"
+        [style.width.%]="progress">
+      </div>
+    </div>
+
+    <!-- Legenda que informa a quantidade de hábitos concluídos e pendentes. -->
+    <div class="progress-legend">
+      <span>🟢 {{ completedCount }} concluídos</span>
+      <span>⚪ {{ pendingCount }} pendentes</span>
+    </div>
+
+  </section>
+
+  <!-- Apresenta uma comparação entre as categorias de água e energia. -->
+  <section class="report-section">
+
+    <div class="report-section-header">
+      <div>
+        <span class="subtitle">CATEGORIAS</span>
+        <h2>Desempenho por área</h2>
+        <p>Compare seu progresso na economia de água e energia.</p>
+      </div>
+    </div>
+
+    <div class="category-reports">
+
+      <!-- Exibe o percentual de conclusão dos hábitos de água
+           e a quantidade de atividades cadastradas nessa categoria. -->
+      <div class="category-report">
+        <div class="category-title">
+          <span>💧 Economia de água</span>
+          <strong>{{ waterPercentage }}%</strong>
+        </div>
+
+        <div class="report-progress">
+          <div
+            class="report-progress-fill water-fill"
+            [style.width.%]="waterPercentage">
+          </div>
+        </div>
+
+        <p>
+          {{ waterHabitCount }} hábitos cadastrados
+        </p>
+      </div>
+
+      <!-- Exibe as mesmas informações para os hábitos de energia. -->
+      <div class="category-report">
+        <div class="category-title">
+          <span>⚡ Economia de energia</span>
+          <strong>{{ energyPercentage }}%</strong>
+        </div>
+
+        <div class="report-progress">
+          <div
+            class="report-progress-fill energy-fill"
+            [style.width.%]="energyPercentage">
+          </div>
+        </div>
+
+        <p>
+          {{ energyHabitCount }} hábitos cadastrados
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- Histórico com todos os hábitos que foram cadastrados no EcoCasa. -->
+  <section class="report-section">
+
+    <div class="report-section-header">
+      <div>
+        <span class="subtitle">ACOMPANHAMENTO</span>
+        <h2>Histórico de hábitos</h2>
+        <p>Confira todas as atividades cadastradas.</p>
+      </div>
+    </div>
+
+    <div class="history-list">
+
+      <!-- Percorre a lista de hábitos recebida pelo HabitService.
+           O track habit.id ajuda o Angular a identificar cada item. -->
+      @for (habit of habits(); track habit.id) {
+
+        <div class="history-item">
+
+          <!-- Escolhe o ícone e a classe visual de acordo com a categoria. -->
+          <div class="history-icon"
+               [class.water]="habit.category === 'water'"
+               [class.energy]="habit.category === 'energy'">
+
+            {{ habit.category === 'water' ? '💧' : '⚡' }}
+
+          </div>
+
+          <!-- Mostra o nome do hábito e sua categoria. -->
+          <div class="history-info">
+            <h3>{{ habit.title }}</h3>
+
+            <span>
+              {{ habit.category === 'water' ? 'Economia de água' : 'Economia de energia' }}
+            </span>
+          </div>
+
+          <!-- Apresenta a economia estimada e a situação atual do hábito.
+               O texto e a unidade mudam conforme a categoria e a conclusão. -->
+          <div class="history-value">
+            <strong>
+              {{ habit.saving }}
+              {{ habit.category === 'water' ? 'L' : 'kWh' }}
+            </strong>
+
+            <span [class.done]="habit.completed">
+              {{ habit.completed ? 'Concluído' : 'Pendente' }}
+            </span>
+          </div>
+
+        </div>
+
+      } @empty {
+
+        <!-- Aparece quando não existe nenhum hábito cadastrado. -->
+        <div class="empty-report">
+          <span>📊</span>
+          <h3>Nenhum dado disponível</h3>
+          <p>Cadastre hábitos no Dashboard para visualizar seus relatórios.</p>
+        </div>
+
+      }
+
+    </div>
+
+  </section>
+
+</div>

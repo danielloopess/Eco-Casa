@@ -1,0 +1,295 @@
+
+<div class="dashboard">
+
+    <!-- Cabeçalho principal que apresenta o nome e a proposta do EcoCasa. -->
+    <header class="page-header">
+        <div>
+            <span class="subtitle">VISÃO GERAL</span>
+            <h1>Olá, seja bem-vindo! 👋</h1>
+            <p>Vamos tornar sua casa um lugar mais sustentável?</p>
+        </div>
+
+        <div class="date">🌿 EcoCasa</div>
+    </header>
+
+    <!-- Área de apresentação e desafios semanais de sustentabilidade. -->
+    <section class="welcome-card">
+        <div>
+            <span>🌎 NOSSO PLANETA AGRADECE</span>
+            <h2>Pequenas atitudes geram grandes mudanças.</h2>
+            <p>Acompanhe seus hábitos e descubra o impacto positivo das suas ações.</p>
+            <p>Defina quanto deseja economizar nos próximos sete dias.</p>
+        </div>
+
+        <section class="weekly-goal">
+
+            <!-- Formulário para definir a meta semanal de economia de água. -->
+            <div class="goal-header">
+                <div>
+                    <span class="subtitle">DESAFIO DA SEMANA</span>
+                    <h2>Meta de economia de água 💧</h2>
+                    <p>Defina quanto deseja economizar em água.</p>
+                </div>
+            </div>
+
+            <!-- O ngSubmit chama a função que salva a meta de água no Service.
+                 O ngModel mantém o campo conectado à variável goalInput. -->
+            <form class="goal-form" (ngSubmit)="saveGoal()">
+                <input
+                    type="number"
+                    name="goalInput"
+                    [(ngModel)]="goalInput"
+                    min="1"
+                    required
+                    placeholder="Meta em litros"
+                />
+
+                <button type="submit">Salvar meta</button>
+            </form>
+
+            <!-- Exibimos a economia dos últimos sete dias e a meta definida. -->
+            <div class="goal-values">
+                <strong>{{ weeklyWaterSaved }} litros</strong>
+                <span>Meta: {{ weeklyGoal() }} litros</span>
+            </div>
+
+            <!-- A largura da barra acompanha a porcentagem calculada no TypeScript. -->
+            <div class="progress-bar">
+                <div
+                    class="progress-fill"
+                    [style.width.%]="goalProgress">
+                </div>
+            </div>
+
+            <p class="goal-message">
+                {{ goalProgress }}% da sua meta de água alcançada!
+            </p>
+
+            <!-- Formulário independente para definir a meta semanal de energia. -->
+            <div class="goal-divider"></div>
+
+            <div class="goal-header">
+                <div>
+                    <span class="subtitle">DESAFIO DA SEMANA</span>
+                    <h2>Meta de economia de energia ⚡</h2>
+                    <p>Defina quanto deseja economizar em energia.</p>
+                </div>
+            </div>
+
+            <!-- A meta de energia possui seu próprio campo e função de salvamento. -->
+            <form class="goal-form" (ngSubmit)="saveEnergyGoal()">
+                <input
+                    type="number"
+                    name="energyGoalInput"
+                    [(ngModel)]="energyGoalInput"
+                    min="1"
+                    required
+                    placeholder="Meta em kWh"
+                />
+
+                <button type="submit">Salvar meta</button>
+            </form>
+
+            <!-- Mostramos a economia semanal de energia e a meta escolhida. -->
+            <div class="goal-values">
+                <strong>{{ weeklyEnergySaved }} kWh</strong>
+                <span>Meta: {{ weeklyEnergyGoal() }} kWh</span>
+            </div>
+
+            <!-- A barra representa o progresso da meta de energia. -->
+            <div class="progress-bar">
+                <div
+                    class="progress-fill energy-progress-fill"
+                    [style.width.%]="energyGoalProgress">
+                </div>
+            </div>
+
+            <p class="goal-message">
+                {{ energyGoalProgress }}% da sua meta de energia alcançada!
+            </p>
+
+        </section>
+
+        <div class="welcome-icon">🏡</div>
+    </section>
+
+    <!-- Cards com os principais resultados dos hábitos cadastrados. -->
+    <section class="stats-grid">
+
+        <div class="stat-card">
+            <div class="stat-icon water">💧</div>
+            <span>Água economizada</span>
+            <h2>{{ waterSaved }} <small>litros</small></h2>
+            <p>Economia dos hábitos concluídos</p>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon energy">⚡</div>
+            <span>Energia economizada</span>
+            <h2>{{ energySaved }} <small>kWh</small></h2>
+            <p>Economia dos hábitos concluídos</p>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon tasks">✓</div>
+            <span>Hábitos concluídos</span>
+            <h2>{{ completedCount }} <small>hábitos</small></h2>
+            <p>Atividades realizadas</p>
+        </div>
+
+    </section>
+
+    <!-- Indicadores que mostram o percentual de conclusão por categoria. -->
+    <section class="impact-section">
+
+        <div class="section-header">
+            <div>
+                <span class="subtitle">SEU IMPACTO</span>
+                <h2>Impacto ambiental 🌍</h2>
+                <p>Acompanhe o progresso das suas atitudes sustentáveis.</p>
+            </div>
+        </div>
+
+        <div class="impact-grid">
+
+            <div class="impact-card">
+                <div class="impact-icon">💧</div>
+                <h3>Água</h3>
+                <strong>{{ waterPercentage }}%</strong>
+                <p>Dos hábitos de água concluídos</p>
+
+                <div class="progress-bar">
+                    <div class="progress-fill" [style.width.%]="waterPercentage"></div>
+                </div>
+            </div>
+
+            <div class="impact-card">
+                <div class="impact-icon">⚡</div>
+                <h3>Energia</h3>
+                <strong>{{ energyPercentage }}%</strong>
+                <p>Dos hábitos de energia concluídos</p>
+
+                <div class="progress-bar">
+                    <div class="progress-fill" [style.width.%]="energyPercentage"></div>
+                </div>
+            </div>
+
+            <div class="impact-card">
+                <div class="impact-icon">🌱</div>
+                <h3>Total de hábitos</h3>
+                <strong>{{ totalHabits }}</strong>
+                <p>Hábitos cadastrados no EcoCasa</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Área onde o usuário cadastra e acompanha seus hábitos sustentáveis. -->
+    <section class="habits-section">
+
+        <div class="section-header">
+            <div>
+                <span class="subtitle">SEUS OBJETIVOS</span>
+                <h2>Hábitos sustentáveis</h2>
+                <p>Gerencie suas atividades diárias.</p>
+            </div>
+        </div>
+
+        <!-- Formulário de cadastro: ngModel conecta os campos às variáveis
+             do Dashboard e ngSubmit executa a validação e o cadastro. -->
+        <form class="habit-form" (ngSubmit)="addHabit()">
+
+            <!-- A mensagem aparece somente quando existe um retorno do cadastro. -->
+            @if (message) {
+                <div class="form-message" [class.error]="messageType === 'error'">
+                    {{ message }}
+                </div>
+            }
+
+            <div class="form-group">
+                <label for="title">Nome do hábito</label>
+
+                <input
+                    id="title"
+                    type="text"
+                    name="title"
+                    [(ngModel)]="title"
+                    placeholder="Ex: Fechar a torneira ao escovar os dentes"
+                    required
+                />
+            </div>
+
+            <div class="form-group">
+                <label for="category">Categoria</label>
+
+                <!-- O usuário escolhe se o hábito está relacionado à água ou energia. -->
+                <select id="category" name="category" [(ngModel)]="category">
+                    <option value="water">💧 Água</option>
+                    <option value="energy">⚡ Energia</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="saving">Economia estimada</label>
+
+                <input
+                    id="saving"
+                    type="number"
+                    name="saving"
+                    [(ngModel)]="saving"
+                    min="0.01"
+                    step="any"
+                    placeholder="Ex: 20"
+                    required
+                />
+            </div>
+
+            <button type="submit" class="add-btn">
+                + Adicionar hábito
+            </button>
+
+        </form>
+
+        <!-- Indicador geral de quantos hábitos já foram concluídos. -->
+        <div class="progress-section">
+
+            <div class="progress-header">
+                <div>
+                    <h3>Seu progresso</h3>
+                    <p>Hábitos concluídos</p>
+                </div>
+
+                <strong>{{ progress }}%</strong>
+            </div>
+
+            <div class="progress-bar">
+                <div class="progress-fill" [style.width.%]="progress"></div>
+            </div>
+
+        </div>
+
+        <!-- O @for percorre a lista de hábitos e cria um HabitCard para cada item.
+             Os eventos complete e remove avisam ao Dashboard quando o usuário realiza uma ação.
+             O @empty mostra uma mensagem quando ainda não existem hábitos cadastrados. -->
+        <div class="habit-list">
+
+            @for (habit of habits(); track habit.id) {
+                <app-habit-card
+                    [habit]="habit"
+                    (complete)="toggleHabit($event)"
+                    (remove)="removeHabit($event)"
+                />
+            } @empty {
+                <div class="empty-state">
+                    <span>🌱</span>
+                    <h3>Nenhum hábito cadastrado</h3>
+                    <p>Adicione seu primeiro hábito sustentável e comece a economizar!</p>
+                </div>
+            }
+
+        </div>
+
+    </section>
+
+</div>
